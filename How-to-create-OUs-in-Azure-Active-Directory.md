@@ -37,3 +37,6 @@ https://docs.microsoft.com/en-us/azure/active-directory-domain-services/create-o
 After creating the top level OU, you can change the "Create in" by selecting OUs already created, so as to create hierarchical OUs.
 
 When I tried to use the Active Directory Users and Computers tool to change the permissions on the OU by right clicking on the OU and selecting "Properties", only "General", "Managed By" and "COM+" tabs show up, "Security" tab is missing. Not sure why the tool behaves differently for Azure AD (vs regular AD), it's possible that permissions and security are implemented differently for Azure AD, not the same way as regular AD where security descriptors are stored with the OU.
+
+Also displaying and managing the OUs don't seem to be available within Azure portal and can only be done with the management VM's AD administrative tools.
+
