@@ -1,0 +1,85 @@
+After creating the embedded OUs on the Azure Active Directory Domain Service (AADDS), next step is to retrieve the OU from the server using ldap.
+
+So I created a ubuntu 18.04 VM on the same VN and subnet as the domain service, and installed ldap-utils on the vm. Then I ran the following command:
+
+```
+yma@ymavmlinux1:~$ ldapsearch -h mitbbs888.onmicrosoft.com -D admin1@mitbbs888outlook.onmicrosoft.com -w xxxxxxx -b ou=ymafiles,ou=files,dc=
+mitbbs888,dc=onmicrosoft,dc=com
+# extended LDIF
+#
+# LDAPv3
+# base <ou=ymafiles,ou=files,dc=mitbbs888,dc=onmicrosoft,dc=com> with scope subtree
+# filter: (objectclass=*)
+# requesting: ALL
+#
+
+# YmaFiles, Files, mitbbs888.onmicrosoft.com
+dn: OU=YmaFiles,OU=Files,DC=mitbbs888,DC=onmicrosoft,DC=com
+objectClass: top
+objectClass: organizationalUnit
+cn: Yanrui Ma
+ou: YmaFiles
+distinguishedName: OU=YmaFiles,OU=Files,DC=mitbbs888,DC=onmicrosoft,DC=com
+instanceType: 4
+whenCreated: 20200602222513.0Z
+whenChanged: 20200603182352.0Z
+uSNCreated: 41559
+uSNChanged: 60581
+name: YmaFiles
+objectGUID:: oS2fOua1U0OI7mC10GHS+A==
+objectCategory: CN=Organizational-Unit,CN=Schema,CN=Configuration,DC=mitbbs888
+ ,DC=onmicrosoft,DC=com
+dSCorePropagationData: 20200602222513.0Z
+dSCorePropagationData: 20200602222513.0Z
+dSCorePropagationData: 16010101000000.0Z
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 2
+# numEntries: 1
+```
+
+As you can see, the nTSecurityDescriptor field is missing. If you remember, the admin1 user is a member of the "AAD Domain Administrators" group. So it's kind of unexpected for it to not be able to return the nTSecurityDescriptor attribute. 
+
+Then I tried with a regular user who isn't in the administrators group, and the user is able to retrieve the same amount of info. Which means being part of the group doesn't help with this aspect.
+
+In this article, https://www.chadsikorra.com/blog/parsing-the-ntsecuritydescriptor, author suggests setting an server control to tell the search to not return the "SACL" (System ACL) part of the descriptor. User and group permissions are stored in "DACL" (Discretionary ACL) so retrieving only DACL (along with some other info) is enough for checking permissions.
+
+So I created a small util ldaptest by modifying an ldap search example with source, and indeed, when the server control is set, nTSecurityDescriptor is returned
+
+```
+yma@ymavmlinux1:~$ ./ldaptest -D admin1@mitbbs888outlook.onmicrosoft.com -w xxxxxx -H ldap://mitbbs888.onmicrosoft.com/ou=ymafiles,ou=files
+,dc=mitbbs888,dc=onmicrosoft,dc=com -O
+# whoami: u:MITBBS888\admin1
+# 1 entries found.
+dn: ou=ymafiles,ou=files,dc=mitbbs888,dc=onmicrosoft,dc=com
+[objectClass 3]: top
+[objectClass 18]: organizationalUnit
+[cn 9]: Yanrui Ma
+[ou 8]: YmaFiles
+[distinguishedName 55]: OU=YmaFiles,OU=Files,DC=mitbbs888,DC=onmicrosoft,DC=com
+[instanceType 1]: 4
+[whenCreated 17]: 20200602222513.0Z
+[whenChanged 17]: 20200603182352.0Z
+[uSNCreated 5]: 41559
+[uSNChanged 5]: 60581
+[nTSecurityDescriptor 1784]: 
+[name 8]: YmaFiles
+[objectGUID 16]: -:SC`a?
+[objectCategory 84]: CN=Organizational-Unit,CN=Schema,CN=Configuration,DC=mitbbs888,DC=onmicrosoft,DC=com
+[dSCorePropagationData 17]: 20200602222513.0Z
+[dSCorePropagationData 17]: 20200602222513.0Z
+[dSCorePropagationData 17]: 16010101000000.0Z
+```
+
+Since the field is binary, it's not being displayed properly, but we can see its length is 1784 bytes. And interestingly, the user that is not in the admin group now is also able to get the attribute.
+
+I haven't tried setting the security descriptor, but I'm almost certain it will fail, because setting it means setting everything, including SACL. 
+
+It's a bit puzzling that making the user part of "AAD Domain Administors" group doesn't seem to help with retrieving info over ldap protocol. With non-cloud version of Active Directory Domain Controller, the domain administrator is able to retrieve the whole nTSecurityDescriptor, including SACL.
+
+Updating the nTSecurityDescriptor is needed for permission manipulation to work. Of course if there's a Azure functionality or tool that would allow us to set the permissions (and update the nTSecurityDescriptor) that'll work as well. But I haven't seen anything like that yet.
+
+
