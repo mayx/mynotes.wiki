@@ -36,4 +36,4 @@ https://docs.microsoft.com/en-us/azure/active-directory-domain-services/create-o
 
 After creating the top level OU, you can change the "Create in" by selecting OUs already created, so as to create hierarchical OUs.
 
-Not sure if it's because I missed something, when I used the Active Directory Users and Computers tool to change the permissions on the OUs, the tool doesn't show all the users under the domain. If it really can't retrieve the users then the tool is probably not be so useful.
+When I tried to use the Active Directory Users and Computers tool to change the permissions on the OU by right clicking on the OU and selecting "Properties", only "General", "Managed By" and "COM+" tabs show up, "Security" tab is missing. Not sure why the tool behaves differently for Azure AD (vs regular AD), it's possible that permissions and security are implemented differently for Azure AD, not the same way as regular AD where security descriptors are stored with the OU.
