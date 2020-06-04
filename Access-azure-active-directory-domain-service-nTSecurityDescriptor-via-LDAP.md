@@ -78,8 +78,7 @@ Since the field is binary, it's not being displayed properly, but we can see its
 
 I haven't tried setting the security descriptor, but I'm almost certain it will fail, because setting it means setting everything, including SACL. 
 
-It's a bit puzzling that making the user part of "AAD Domain Administors" group doesn't seem to help with retrieving info over ldap protocol. With non-cloud version of Active Directory Domain Controller, the domain administrator is able to retrieve the whole nTSecurityDescriptor, including SACL.
+It's a bit puzzling that making the user part of "AAD Domain Administors" group doesn't seem to help with retrieving info over ldap protocol. I also tried adding all the available administrative roles to the user, and also created a custom role with all the available permissions, but that didn't help either. With non-cloud version of Active Directory Domain Controller, the domain administrator is able to retrieve the whole nTSecurityDescriptor, including SACL.
 
 Updating the nTSecurityDescriptor is needed for permission manipulation to work. Of course if there's a Azure functionality or tool that would allow us to set the permissions (and update the nTSecurityDescriptor) that'll work as well. But I haven't seen anything like that yet.
-
 
