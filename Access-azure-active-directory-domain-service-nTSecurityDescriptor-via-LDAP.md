@@ -1,3 +1,5 @@
+### **The Experiment**
+
 After creating the embedded OUs on the Azure Active Directory Domain Service (AADDS), next step is to retrieve the OU from the server using ldap.
 
 So I created a ubuntu 18.04 VM on the same VN and subnet as the domain service, and installed ldap-utils on the vm. Then I ran the following command:
@@ -82,7 +84,18 @@ It's a bit puzzling that making the user part of "AAD Domain Administors" group 
 
 Updating the nTSecurityDescriptor is needed for permission manipulation to work. Of course if there's a Azure functionality or tool that would allow us to set the permissions (and update the nTSecurityDescriptor) that'll work as well. But I haven't seen anything like that yet.
 
+### **Possible Explanation:**
+
 In this link (https://docs.microsoft.com/en-us/azure/active-directory-domain-services/tutorial-create-instance-advanced) it did mention this:
 
 "You don't have Domain Administrator or Enterprise Administrator permissions on a managed domain using Azure AD DS. These permissions are reserved by the service and aren't made available to users within the tenant." Question is, is there a way for an application to somehow get delegated this "Domain Administrator" permission?
 
+These 2 questions in the FAQ page (https://docs.microsoft.com/en-us/azure/active-directory-domain-services/faqs#can-i-add-domain-controllers-to-an-azure-ad-domain-services-managed-domain) seem to be relevant:
+
+**Can I add domain controllers to an Azure AD Domain Services managed domain?**
+
+No. The domain provided by Azure AD Domain Services is a managed domain. You don't need to provision, configure, or otherwise manage domain controllers for this domain. These management activities are provided as a service by Microsoft. Therefore, you can't add additional domain controllers (read-write or read-only) for the managed domain.
+
+**Do I have domain administrator privileges for the managed domain provided by Azure AD Domain Services?**
+
+No. You aren't granted administrative privileges on the managed domain. Domain Administrator and Enterprise Administrator privileges aren't available for you to use within the domain. Members of the domain administrator or enterprise administrator groups in your on-premises Active Directory are also not granted domain / enterprise administrator privileges on the managed domain.
