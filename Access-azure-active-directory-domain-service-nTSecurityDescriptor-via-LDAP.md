@@ -82,3 +82,7 @@ It's a bit puzzling that making the user part of "AAD Domain Administors" group 
 
 Updating the nTSecurityDescriptor is needed for permission manipulation to work. Of course if there's a Azure functionality or tool that would allow us to set the permissions (and update the nTSecurityDescriptor) that'll work as well. But I haven't seen anything like that yet.
 
+In this link (https://docs.microsoft.com/en-us/azure/active-directory-domain-services/tutorial-create-instance-advanced) it did mention this:
+
+"You don't have Domain Administrator or Enterprise Administrator permissions on a managed domain using Azure AD DS. These permissions are reserved by the service and aren't made available to users within the tenant." Question is, is there a way for an application to somehow get delegated this "Domain Administrator" permission?
+
