@@ -1,3 +1,1 @@
-The notes are for my personal reference only. Please use it at your own discretion.
-
-yanrui at gmail, all rights preserved.
+Even good memories can't beat a beat-up pencil -- an old saying
