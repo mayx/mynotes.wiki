@@ -94,10 +94,10 @@ _My question is, is there a way for an application or service principal to someh
 
 These 2 questions in the FAQ page (https://docs.microsoft.com/en-us/azure/active-directory-domain-services/faqs#can-i-add-domain-controllers-to-an-azure-ad-domain-services-managed-domain) seem to be relevant:
 
-**Can I add domain controllers to an Azure AD Domain Services managed domain?**
+_Can I add domain controllers to an Azure AD Domain Services managed domain?_
 
 "No. The domain provided by Azure AD Domain Services is a managed domain. You don't need to provision, configure, or otherwise manage domain controllers for this domain. These management activities are provided as a service by Microsoft. Therefore, you can't add additional domain controllers (read-write or read-only) for the managed domain."
 
-**Do I have domain administrator privileges for the managed domain provided by Azure AD Domain Services?**
+_Do I have domain administrator privileges for the managed domain provided by Azure AD Domain Services?_
 
 "No. You aren't granted administrative privileges on the managed domain. Domain Administrator and Enterprise Administrator privileges aren't available for you to use within the domain. Members of the domain administrator or enterprise administrator groups in your on-premises Active Directory are also not granted domain / enterprise administrator privileges on the managed domain."
