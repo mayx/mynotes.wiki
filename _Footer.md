@@ -1,1 +1,1 @@
-Even good memories can't beat a beat-up pencil -- an old saying
+Even good memories can't rival a pencil -- an old saying
