@@ -10,7 +10,7 @@ Make sure you don't miss the "Update DNS settings for the Azure virtual network"
 
 **2. Add an admin user for the domain in active directory**
 
-I added a user admin1@mitbbs888outlook.onmicrosoft.com, make sure you add it to the "AAD DC Administrators" group.
+I added a user admin1@mitbbs888outlook.onmicrosoft.com, make sure you add it to the "AAD DC Administrators" group. The password you first provided is only temporary, to get an updated permanent password, try to logon with the user at https://myapps.microsoft.com, it will prompt you to update the password.
 
 **3. Create a management VM and join the VM to the domain**
 
