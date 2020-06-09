@@ -101,3 +101,40 @@ _Can I add domain controllers to an Azure AD Domain Services managed domain?_
 _Do I have domain administrator privileges for the managed domain provided by Azure AD Domain Services?_
 
 "No. You aren't granted administrative privileges on the managed domain. Domain Administrator and Enterprise Administrator privileges aren't available for you to use within the domain. Members of the domain administrator or enterprise administrator groups in your on-premises Active Directory are also not granted domain / enterprise administrator privileges on the managed domain."
+
+Update 6/9/20:
+
+**Add OUs via ldap:**
+
+ldapadd -D admin1@mitbbs111outlook.onmicrosoft.com -h mitbbs111.onmicrosoft.com -w xxxxxx -f addou.txt
+
+The content of addou.txt:
+```
+dn: OU=Files,DC=mitbbs111,DC=onmicrosoft,DC=com
+objectClass: top
+objectClass: organizationalUnit
+ou: Files
+distinguishedName: OU=Files,DC=mitbbs111,DC=onmicrosoft,DC=com
+instanceType: 4
+name: Files
+objectCategory: CN=Organizational-Unit,CN=Schema,CN=Configuration,DC=mitbbs111
+ ,DC=onmicrosoft,DC=com
+```
+
+ldapadd -D admin1@mitbbs111outlook.onmicrosoft.com -h mitbbs111.onmicrosoft.com -w xxxxx -f addou2.txt
+
+Content of addou2:
+
+```
+dn: OU=yma,OU=Files,DC=mitbbs111,DC=onmicrosoft,DC=com
+objectClass: top
+objectClass: organizationalUnit
+ou: yma
+distinguishedName: OU=yma,OU=Files,DC=mitbbs111,DC=onmicrosoft,DC=com
+instanceType: 4
+name: yma
+objectCategory: CN=Organizational-Unit,CN=Schema,CN=Configuration,DC=mitbbs111
+ ,DC=onmicrosoft,DC=com
+```
+
+**Retrieving nTSecurityDescriptor via LDAP:**
