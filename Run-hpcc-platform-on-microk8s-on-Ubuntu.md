@@ -1,15 +1,16 @@
 I've just installed Ubuntu 20.04 Desktop on my new laptop. Here's what I did to run the containerized version of hpcc platform on it.
 
-1. Install docker engine:
+### 1. Install docker engine:
 `
 sudo snap install docker
 `
-2. Install microk8s:
+### 2. Install microk8s:
+
 `
 sudo snap install microk8s --classic
 `
-3. Make microk8s more convenient to use:
 
+### 3. Make microk8s more convenient to use:
 
 `
 sudo usermod -a -G microk8s $USER
@@ -29,7 +30,52 @@ Then
 source ~/.bashrc
 `
 
-4. Enable needed modules:
+### 4. Enable addons needed:
 
 `
+m enable dashboard, dns, helm, ingress, storage
 `
+Check the addons are really enabled:
+`
+m status
+`
+
+### 5. Make necessary changes to your values.yaml
+
+microk8s doesn't support LoadBalancer for a single node, so it's better to always use ClusterIP. In your copy of values.yaml, change esp's "public" and roxie's "external" attributes to "false".
+
+This won't cause any issue unless you want to access esp or roxie from another box. 
+
+### 6. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
+
+Create an ingress.yaml file that looks like this:
+`
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  name: esp
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /eclwatch
+        pathType: Prefix
+        backend:
+          serviceName: eclwatch
+          servicePort: 8010
+      - path: /wsecl
+        pathType: Prefix
+        backend:
+          serviceName: eclqueries
+          servicePort: 8002
+`
+
+Create the ingress with kubectl:
+`
+k apply -f ingress.yaml
+`
+
+7. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
+
