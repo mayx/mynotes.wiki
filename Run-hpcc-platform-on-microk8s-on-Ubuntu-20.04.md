@@ -46,7 +46,13 @@ microk8s doesn't support LoadBalancer for a single node, so it's better to alway
 
 This won't cause any issue unless you want to access esp or roxie from another box. 
 
-### 6. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
+### 6. Install the helm chart:
+
+`
+h install --name mycluster --values myvalues.yaml hpcc
+`
+
+### 7. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
 
 Create an ingress.yaml file that looks like this:
 `
@@ -77,5 +83,5 @@ Create the ingress with kubectl:
 k apply -f ingress.yaml
 `
 
-7. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
+8. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
 
