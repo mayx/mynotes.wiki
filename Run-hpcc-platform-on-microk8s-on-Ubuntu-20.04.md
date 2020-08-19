@@ -1,10 +1,11 @@
-I've just installed Ubuntu 20.04 Desktop on my new laptop, so need to set up docker and kubernetes on it. I used docker desktop on OSX and Windows 10, and minikube on OSX, but this time I wanted to try microk8s. Here's what I did to run the containerized version of hpcc platform on it.
+I've just installed Ubuntu 20.04 Desktop on my new laptop, so now I need to set up docker and kubernetes on it. I used docker desktop on OSX and Windows 10, and minikube on OSX, but this time I wanted to try microk8s. Here's what I did to run the containerized version of hpcc platform on it.
 
 ### 1. Install docker engine:
 
 ```
 sudo snap install docker
 ```
+
 ### 2. Install microk8s:
 
 ```
@@ -13,13 +14,15 @@ sudo snap install microk8s --classic
 
 ### 3. Make microk8s more convenient to use:
 
+Add your user to the microk8s group so that you don't have to sudo:
+
 ```
 sudo usermod -a -G microk8s $USER
 sudo chown -f -R $USER ~/.kube
 su - $USER
 ```
 
-Add the following to ~/.bashrc
+Add the following to ~/.bashrc to create aliases to save some typing:
 
 ```
 alias k="microk8s kubectl"
@@ -33,13 +36,13 @@ Then
 source ~/.bashrc
 ```
 
-### 4. Enable addons needed:
+### 4. Enable add-on's needed:
 
 ```
 m enable dashboard, dns, helm, ingress, storage
 ```
 
-Check the addons are really enabled:
+Check the add-on's are really enabled:
 
 ```
 m status
@@ -85,6 +88,7 @@ spec:
 ```
 
 Create the ingress with kubectl:
+
 
 ```
 k apply -f ingress.yaml
