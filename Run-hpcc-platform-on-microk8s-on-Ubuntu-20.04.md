@@ -25,9 +25,7 @@ Add the following to ~/.bashrc
 
 `
 alias k="microk8s kubectl"
-
 alias h="microk8s helm"
-
 alias m="microk8s"
 `
 
