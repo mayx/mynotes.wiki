@@ -39,7 +39,7 @@ source ~/.bashrc
 ### 4. Enable add-on's needed:
 
 ```
-m enable dashboard, dns, helm, ingress, storage
+m enable helm dns storage ingress
 ```
 
 Check the add-on's are really enabled:
