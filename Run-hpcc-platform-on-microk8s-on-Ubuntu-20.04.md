@@ -14,18 +14,25 @@ sudo snap install microk8s --classic
 
 `
 sudo usermod -a -G microk8s $USER
+
 sudo chown -f -R $USER ~/.kube
+
 su - $USER
 
 `
+
 Add the following to ~/.bashrc
+
 `
 alias k="microk8s kubectl"
+
 alias h="microk8s helm"
+
 alias m="microk8s"
 `
 
 Then
+
 `
 source ~/.bashrc
 `
