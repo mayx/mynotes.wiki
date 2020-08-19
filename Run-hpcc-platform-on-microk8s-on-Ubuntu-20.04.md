@@ -12,38 +12,35 @@ sudo snap install microk8s --classic
 
 ### 3. Make microk8s more convenient to use:
 
-`
+``
 sudo usermod -a -G microk8s $USER
-
 sudo chown -f -R $USER ~/.kube
-
 su - $USER
-
-`
+``
 
 Add the following to ~/.bashrc
 
-`
+``
 alias k="microk8s kubectl"
 alias h="microk8s helm"
 alias m="microk8s"
-`
+``
 
 Then
 
-`
+``
 source ~/.bashrc
-`
+``
 
 ### 4. Enable addons needed:
 
-`
+``
 m enable dashboard, dns, helm, ingress, storage
-`
+``
 Check the addons are really enabled:
-`
+``
 m status
-`
+``
 
 ### 5. Make necessary changes to your values.yaml
 
@@ -53,14 +50,14 @@ This won't cause any issue unless you want to access esp or roxie from another b
 
 ### 6. Install the helm chart:
 
-`
+``
 h install --name mycluster --values myvalues.yaml hpcc
-`
+``
 
 ### 7. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
 
 Create an ingress.yaml file that looks like this:
-`
+``
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
@@ -81,12 +78,12 @@ spec:
         backend:
           serviceName: eclqueries
           servicePort: 8002
-`
+``
 
 Create the ingress with kubectl:
-`
+``
 k apply -f ingress.yaml
-`
+``
 
 8. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
 
