@@ -48,19 +48,36 @@ Check the add-on's are really enabled:
 m status
 ```
 
-### 5. Make necessary changes to your values.yaml
+### 5. Init helm
+
+```
+h init
+```
+
+Wait for a couple of minutes before continuing to give some time for tiller pod to be created. To check if the pod is ready, run
+
+```
+k get pods -A | grep tiller
+
+```
+and if it's ready, something like this will be printed:
+```
+kube-system   tiller-deploy-74548b7c5f-5dg5q              1/1     Running             0          7m12s
+```
+
+### 6. Make necessary changes to your values.yaml
 
 microk8s doesn't support LoadBalancer for a single node, so it's better to always use ClusterIP. In your copy of values.yaml, change esp's "public" and roxie's "external" attributes to "false".
 
 This won't cause any issue unless you want to access esp or roxie from another box. 
 
-### 6. Install the helm chart:
+### 7. Install the helm chart:
 
 ```
 h install --name mycluster --values myvalues.yaml hpcc
 ```
 
-### 7. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
+### 8. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
 
 Create an ingress.yaml file that looks like this:
 
@@ -94,5 +111,5 @@ Create the ingress with kubectl:
 k apply -f ingress.yaml
 ```
 
-8. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
+9. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
 
