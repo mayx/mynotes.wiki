@@ -1,0 +1,1 @@
+I tumbled on the issue by accident. I tried to enable the gpu module on microk8s, but got an error saying the nvidia kernel module is not loaded. I opened "settings/about", sure enough, 
