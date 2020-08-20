@@ -43,3 +43,6 @@ drm                   491520  15 drm_kms_helper,nvidia_drm,i915
 ```
 
 And sure enough, ```microk8s enable gpu``` succeeds as well.
+
+Testing with "System Profiler and Benchark" shows that the graphics performance more than doubled.
+
