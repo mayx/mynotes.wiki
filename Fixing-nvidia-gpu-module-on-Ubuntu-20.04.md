@@ -1,3 +1,5 @@
+[Update: I wouldn't have had to do all of the following had I chosen to download and upgrade graphics and third party software updates at the installation time]
+
 I tumbled on the issue by accident. I tried to enable the gpu module on microk8s, but got an error saying the nvidia kernel module is not loaded. I opened "settings/about", sure enough, "graphics" says intel, which is the onboard unit, not nvidia. And "lsmod | grep nvidia" doesn't produce anything.
 
 I ran this command 
