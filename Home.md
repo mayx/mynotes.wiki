@@ -1,6 +1,6 @@
 ### Some Notes
 
-[Fixing nvidia gpu module on Ubuntu 20.04] (https://github.com/mayx/mynotes/wiki/Fixing-nvidia-gpu-module-on-Ubuntu-20.04)
+[Fixing nvidia gpu module on Ubuntu 20.04](https://github.com/mayx/mynotes/wiki/Fixing-nvidia-gpu-module-on-Ubuntu-20.04)
 
 [Run hpcc platform on microk8s on Ubuntu 20.04](https://github.com/mayx/mynotes/wiki/Run-hpcc-platform-on-microk8s-on-Ubuntu-20.04)
 
