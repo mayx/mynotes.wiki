@@ -105,9 +105,13 @@ Create the ingress with kubectl:
 k apply -f ingress.yaml
 ```
 
-8. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
+### 8. Access eclwatch
 
-9. One thing worth mentioning is that microk8s is not able to see the local images you built with docker. To list the microk8s images use this command:
+You can now browse url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
+
+### 9. Note on local images
+
+One thing worth mentioning is that microk8s is not able to see the local images you built with docker. To list the microk8s images use this command:
 
 ```
 m ctr images ls
