@@ -1,18 +1,12 @@
 I've just installed Ubuntu 20.04 Desktop on my new laptop, so now I need to set up docker and kubernetes on it. I used docker desktop on OSX and Windows 10, and minikube on OSX, but this time I wanted to try microk8s. Here's what I did to run the containerized version of hpcc platform on it.
 
-### 1. Install docker engine:
-
-```
-sudo snap install docker
-```
-
-### 2. Install microk8s:
+### 1. Install microk8s:
 
 ```
 sudo snap install microk8s --classic
 ```
 
-### 3. Make microk8s more convenient to use:
+### 2. Make microk8s more convenient to use:
 
 Add your user to the microk8s group so that you don't have to sudo:
 
@@ -36,7 +30,7 @@ Then
 source ~/.bashrc
 ```
 
-### 4. Enable add-on's needed:
+### 3. Enable add-on's needed:
 
 ```
 m enable helm dns storage ingress
@@ -48,7 +42,7 @@ Check the add-on's are really enabled:
 m status
 ```
 
-### 5. Init helm
+### 4. Init helm
 
 ```
 h init
@@ -65,19 +59,19 @@ and if it's ready, something like this will be printed:
 kube-system   tiller-deploy-74548b7c5f-5dg5q              1/1     Running             0          7m12s
 ```
 
-### 6. Make necessary changes to your values.yaml
+### 5. Make necessary changes to your values.yaml
 
 microk8s doesn't support LoadBalancer for a single node, so it's better to always use ClusterIP. In your copy of values.yaml, change esp's "public" and roxie's "external" attributes to "false".
 
 This won't cause any issue unless you want to access esp or roxie from another box. 
 
-### 7. Install the helm chart:
+### 6. Install the helm chart:
 
 ```
 h install --name mycluster --values myvalues.yaml hpcc
 ```
 
-### 8. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
+### 7. If you do need to access esp (eclwatch and ws_ecl) and roxie cluster from another box, just create an ingress:
 
 Create an ingress.yaml file that looks like this:
 
@@ -111,5 +105,17 @@ Create the ingress with kubectl:
 k apply -f ingress.yaml
 ```
 
-9. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
+8. Access eclwatch with url http://ClusterIP:8010, or if you created the ingress, http://localhost/eclwatch
 
+9. One thing worth mentioning is that microk8s is not able to see the local images you built with docker. To list the microk8s images use this command:
+
+```
+m ctr images ls
+```
+
+You can either upload your local image to a public repository like docker hub, or import the image into microk8s. The following is an example:
+
+```
+docker save hpccsystems/platform-core:ac7c0353b-Debug -o platform-core-ac7c0353b-Debug.tar
+m ctr image import platform-core-ac7c0353b-Debug.tar
+```
