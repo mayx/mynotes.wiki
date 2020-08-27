@@ -123,3 +123,28 @@ You can either upload your local image to a public repository like docker hub, o
 docker save hpccsystems/platform-core:ac7c0353b-Debug -o platform-core-ac7c0353b-Debug.tar
 m ctr image import platform-core-ac7c0353b-Debug.tar
 ```
+
+### 10. Optionally enable and use local repository
+
+Another way to share the image with microk8s is to use its built-in local repository, which seems to be faster than saving and importing.
+
+First enable the repository:
+
+```
+microk8s enable registry:size=40Gi
+```
+
+Then tag and push your images:
+```
+docker tag b1417fe2f157 localhost:32000/hpccsystems/platform-core:b779e071c-Debug
+docker push localhost:32000/hpccsystems/platform-core
+docker tag 0277f3ee0c22 localhost:32000/hpccsystems/platform-build:b779e071c-Debug
+docker push localhost:32000/hpccsystems/platform-build
+```
+
+Or you can build the image with the local repository in mind:
+```
+sudo ./incr.sh -u mayx -d localhost:32000/hpccsystems b779e071c-Debug
+docker push localhost:32000/hpccsystems/platform-core:2bd3dff17-Debug
+docker push localhost:32000/hpccsystems/platform-build:2bd3dff17-Debug
+```
