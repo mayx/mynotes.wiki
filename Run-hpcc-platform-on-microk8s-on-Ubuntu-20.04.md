@@ -148,3 +148,25 @@ sudo ./incr.sh -u mayx -d localhost:32000/hpccsystems b779e071c-Debug
 docker push localhost:32000/hpccsystems/platform-core:2bd3dff17-Debug
 docker push localhost:32000/hpccsystems/platform-build:2bd3dff17-Debug
 ```
+
+### 11. Allow privileged
+
+To allow privileged security context, add "--allow-privileged" argument to the kube-apiserver args:
+
+```
+sudo vim /var/snap/microk8s/current/args/kube-apiserver
+```
+
+Then restart the api server:
+
+```
+sudo systemctl restart snap.microk8s.daemon-apiserver.service
+```
+
+In your values.yaml file, you can enable privileged mode by adding the line to the global config:
+
+```
+  privileged: true
+```
+
+With this, you can connect to the containers and run gdb and attach to the processes to debug issues.
