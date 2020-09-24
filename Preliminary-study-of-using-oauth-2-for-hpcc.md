@@ -2,3 +2,15 @@ Oauth2 and OpenID Connect have been rapidly adopted in federated identity manage
 
 Azure Identity Management (AIM) has full implementation of oauth2 and openid connect, through which a registered application can get ID token and profile of a user, or get a token to access data and services of microsoft built-in applications such as MS graph, and to access data and services developed by other organizations, including the user's own organizatin. As a consumer, the app need to specify all the api permissions that it will need in the app registration, so that when a user logs in via AIM, the user will be prompted to consent to all the permissions. As a producer, the app can "Expose an API" in the registration, where a set of scopes are defined. One example of a scope is "mail.read". The app can specify whether the scope requires admin only consent or admin an user consent. 
 
+As it is now, HPCC currently uses Active Directory for authn and authz, over ldap protocol. Users can be shared over multiple environments if they use the same AD server, and they can have their own permissions defined under different "BaseDNs". After migrating to the Azure cloud, it'll be very similar, where Azure AD will be used. The users and groups can be managed, added/deleted/disabled through the Azure portal or cli interface, but the permissions can be managed in eclwatch.
+
+So how can we take advantage of oauth2 and openid connect of azure AIM?
+
+For authN, I guess we can redirect to AIM over oauth2, and expose a call back url to accept IDToken and auth code/token. I don't believe we gain much from doing this, because we're already using azure AD for user authentication, and thus taking advantage of AAD's identity management policies etc.
+
+For authZ, the difficult may lie in mapping the permissions onto AIM. Currently we have very detailed permissions to control each service method, workunit scope and file scope. I haven't found a good way to map it. The API scope you define in app registration only enables consenting, and doesn't define permissions. Roles in RBAC are used to control Azure resources, not ad-hoc scopes that an app or user defines. 
+
+One area that could benefit from oauth2 is inter-component access within an environment or between environments, where an access token or refresh token can be saved up for accessing without user intervention. But without proper permission mapping and checking, generating the token can be problematic.
+
+Another approach is to use a custom oauth2 authorization server. There're open source solutions like ory hydra. Or a combination of (1) open source (2) Azure AIM and (3) in-house developed components. A thorough evaluation of risk, benefit and complexity is needed.
+
