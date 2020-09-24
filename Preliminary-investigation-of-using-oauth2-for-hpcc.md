@@ -13,5 +13,3 @@ For authZ, the difficulty may lie in mapping the permissions onto AIM. Currently
 One area that could benefit from oauth2 is inter-component communication within an environment or between environments, where an access token or refresh token can be kept for accessing without user intervention. But without proper permission mapping and checking, generating the token can be problematic.
 
 Another approach is to use a custom oauth2 authorization server. There're open source solutions like ory hydra. Or we can use a combination of (1) open source (2) Azure AIM and (3) in-house developed components. A thorough evaluation of risk, benefit and complexity will be needed.
-
-And above all I think we need to have a clear understanding of the problem we're trying to solve and the goal we're aiming to accomplish, and have a well-defined auth flow...
