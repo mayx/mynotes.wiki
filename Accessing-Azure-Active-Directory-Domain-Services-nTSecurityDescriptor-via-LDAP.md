@@ -138,3 +138,6 @@ objectCategory: CN=Organizational-Unit,CN=Schema,CN=Configuration,DC=mitbbs111
 ```
 
 **Retrieving nTSecurityDescriptor via LDAP:**
+
+Update 1/8/2021:
+Yes it's allowed to update the DACL part of security descriptors, so the statement on that above is incorrect (not surprising because the statement was an assumption without any experimenting)
