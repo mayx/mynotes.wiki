@@ -1,3 +1,5 @@
+_**Note on 1/8/2021**_: _This page reflects the very beginning experiments with AAD, and I was trying to use the GUI provided by windows. Turns out that's not the best way to do it. It can be done much more easily directly through LDAP protocol, either programmatically or using linux ldap utils._
+
 **1. Create and configure an Azure Active Directory Domain Services instance**
 
 https://docs.microsoft.com/en-us/azure/active-directory-domain-services/tutorial-create-instance
@@ -40,4 +42,3 @@ When I tried to use the Active Directory Users and Computers tool to change the 
 
 Also displaying and managing the OUs don't seem to be available within Azure portal and can only be done with the management VM's AD administrative tools.
 
-_**Note on 1/8/2021**_: This page reflects the very beginning experiments with AAD, and I was trying to use the GUI provided by windows. Turns out that's not the best way to do it. It can be done much more easily directly through LDAP protocol, either programmatically or using linux ldap utils.
