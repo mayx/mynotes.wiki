@@ -1,3 +1,5 @@
+_**Note on 1/8/2021**: Yes it's possible to update the DACL part of security descriptors, which means the statement on that subject in the page is incorrect (not surprising because the statement was an assumption without any experimenting)_
+
 ### **The Experiment**
 
 After creating the embedded OUs on the Azure Active Directory Domain Service (AADDS), next step is to retrieve the OU from the server using ldap.
@@ -139,5 +141,3 @@ objectCategory: CN=Organizational-Unit,CN=Schema,CN=Configuration,DC=mitbbs111
 
 **Retrieving nTSecurityDescriptor via LDAP:**
 
-Update 1/8/2021:
-Yes it's allowed to update the DACL part of security descriptors, so the statement on that in the page above is incorrect (not surprising because the statement was an assumption without any experimenting)
